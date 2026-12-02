@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Photos are stored as internet image links in public.photos (link kept in the `path` column); no file uploads, because the user chose to collect photos from the web.
+- No sign-in: it is a personal app, so photos table allows anonymous read/add/delete.

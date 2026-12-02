@@ -11,3 +11,5 @@
 - [x] Attivare i promemoria solo sul telefono
 - [x] Pulsante "Turn off reminders" visibile a ogni apertura quando i promemoria sono attivi
 - [x] Sequenza di benvenuto: prima la freccia blu per l'installazione, poi il riquadro morbido "Turn on notifications so I can check in on you" con "Not now"
+
+- Reel voiceover: waiting for her ElevenLabs recording of the script, then add it to /mnt/documents/videos/bias-hug-reel.mp4

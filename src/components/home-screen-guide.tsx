@@ -30,16 +30,14 @@ export function HomeScreenGuide({ onInstallStepDone }: { onInstallStepDone?: () 
     const standalone = window.matchMedia("(display-mode: standalone)").matches ||
       ("standalone" in navigator && navigator.standalone === true);
     let dismissed: string | null = null;
-    let arrowSeenStored: string | null = null;
     try {
       dismissed = localStorage.getItem(HOME_SCREEN_GUIDE_KEY);
-      arrowSeenStored = localStorage.getItem(INSTALL_ARROW_SEEN_KEY);
     } catch { /* Storage can be unavailable in private browsers. */ }
     setPlatform(phonePlatform(navigator.userAgent, navigator.maxTouchPoints));
     setInstalled(standalone);
     setOpen(shouldShowHomeScreenGuide(standalone, dismissed));
-    setArrowSeen(arrowSeenStored === "yes");
-    setShowArrow(!standalone && arrowSeenStored !== "yes");
+    setArrowSeen(false);
+    setShowArrow(!standalone);
     setReady(true);
     function capturePrompt(event: Event) {
       event.preventDefault();

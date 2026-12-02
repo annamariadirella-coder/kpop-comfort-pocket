@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BellRing, Lock } from "lucide-react";
+import { BellRing, EllipsisVertical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { phonePlatform } from "@/lib/home-screen";
@@ -42,9 +42,10 @@ export function NotificationsBlockedDialog({ open, onOpenChange, onAllowed }: {
           <section>
             <h2 className="mb-2 font-semibold">Android · Chrome</h2>
             <ol className="list-decimal space-y-2 pl-5 text-sm">
-              <li>Tap <Lock className="inline size-4 text-primary" aria-hidden="true" /> next to the address at the top (in the installed app: hold the Bias Hug icon → <strong>App info</strong>).</li>
-              <li>Open <strong>Permissions</strong> or <strong>Notifications</strong>.</li>
-              <li>Choose <strong>Allow</strong>, then come back here.</li>
+              <li>Open <strong>Chrome</strong> and tap the <EllipsisVertical className="inline size-4 text-primary" aria-label="three-dot menu" /> menu at the top right.</li>
+              <li>Go to <strong>Settings</strong> → <strong>Site settings</strong> → <strong>Notifications</strong>.</li>
+              <li>Find <strong>kpop-comfort-pocket.lovable.app</strong> under Blocked, tap it and choose <strong>Allow</strong>.</li>
+              <li>Come back to Bias Hug.</li>
             </ol>
           </section>
         )}

@@ -1,6 +1,10 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export type Photo = { id: string; url: string; caption: string | null };
+export type Photo = { id: string; url: string; caption: string | null; path?: string };
+
+/** Uploaded photos are saved in photos.path as "storage:<file path>". */
+export const STORAGE_PREFIX = "storage:";
+export const PHOTO_BUCKET = "favorite-photos";
 
 export const photosQueryKey = ["photos"] as const;
 
@@ -10,7 +14,19 @@ export async function fetchPhotos(): Promise<Photo[]> {
     .select("id, path, caption")
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return (data ?? []).map((p) => ({ id: p.id, url: p.path, caption: p.caption }));
+  const rows = data ?? [];
+  const stored = rows.filter((r) => r.path.startsWith(STORAGE_PREFIX)).map((r) => r.path.slice(STORAGE_PREFIX.length));
+  const signed = new Map<string, string>();
+  if (stored.length > 0) {
+    const { data: urls } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(stored, 60 * 60 * 24);
+    for (const u of urls ?? []) if (u.path && u.signedUrl) signed.set(u.path, u.signedUrl);
+  }
+  return rows.map((p) => ({
+    id: p.id,
+    path: p.path,
+    url: p.path.startsWith(STORAGE_PREFIX) ? (signed.get(p.path.slice(STORAGE_PREFIX.length)) ?? "") : p.path,
+    caption: p.caption,
+  }));
 }
 
 export function isImageUrl(value: string): boolean {

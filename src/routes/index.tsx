@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
-import { Heart, Plus, Sparkles, Trash2, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { Heart, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { MEMBERS, fetchInternetPhoto, fetchPhotos, isImageUrl, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
+import { MEMBERS, PHOTO_BUCKET, STORAGE_PREFIX, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,28 +36,32 @@ function Index() {
   const qc = useQueryClient();
   const { data: photos = [], isLoading } = useQuery({ queryKey: photosQueryKey, queryFn: fetchPhotos });
   const [shown, setShown] = useState<{ photo: Photo; cheer: string } | null>(null);
-  const [url, setUrl] = useState("");
-  const [caption, setCaption] = useState("");
   const [manage, setManage] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
-  const add = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase
-        .from("photos")
-        .insert({ path: url.trim(), caption: caption.trim() || null });
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      if (!file.type.startsWith("image/")) throw new Error("not-image");
+      const ext = file.name.split(".").pop() ?? "jpg";
+      const filePath = `${crypto.randomUUID()}.${ext}`;
+      const { error: upErr } = await supabase.storage.from(PHOTO_BUCKET).upload(filePath, file, { contentType: file.type });
+      if (upErr) throw upErr;
+      const { error } = await supabase.from("photos").insert({ path: STORAGE_PREFIX + filePath });
       if (error) throw error;
     },
     onSuccess: () => {
-      setUrl("");
-      setCaption("");
-      toast.success("Photo added to your comfort jar 💖");
+      toast.success("Saved! It will show up at random 💖");
       void qc.invalidateQueries({ queryKey: photosQueryKey });
     },
-    onError: () => toast.error("Couldn't save that photo. Try again?"),
+    onError: () => toast.error("Couldn't upload that photo. Try another one?"),
   });
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
+      const photo = photos.find((p) => p.id === id);
+      if (photo?.path?.startsWith(STORAGE_PREFIX)) {
+        await supabase.storage.from(PHOTO_BUCKET).remove([photo.path.slice(STORAGE_PREFIX.length)]);
+      }
       const { error } = await supabase.from("photos").delete().eq("id", id);
       if (error) throw error;
     },
@@ -69,6 +72,14 @@ function Index() {
 
   async function feelDown() {
     const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)] ?? CHEERS[0]!;
+    const mine = photos.filter((p) => p.url);
+    if (mine.length > 0 && Math.random() < 0.5) {
+      const own = pickRandom(mine, shown?.photo.id);
+      if (own) {
+        setShown({ photo: own, cheer });
+        return;
+      }
+    }
     setSearching(true);
     try {
       for (let i = 0; i < 8; i++) {
@@ -86,7 +97,7 @@ function Index() {
     } finally {
       setSearching(false);
     }
-    const photo = pickRandom(photos, shown?.photo.id);
+    const photo = pickRandom(mine, shown?.photo.id);
     if (photo) setShown({ photo, cheer });
     else toast.error("Couldn't reach the internet right now. Try again in a moment 💕");
   }
@@ -106,48 +117,31 @@ function Index() {
         <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel down"}</span>
       </button>
       <p className="mt-4 text-sm text-muted-foreground">
-        {isLoading ? "Loading your photos…" : `A fresh photo from the internet every tap · ${photos.length} saved`}
+        {isLoading ? "Loading your photos…" : `${photos.length} of your own photo${photos.length === 1 ? "" : "s"} saved`}
       </p>
 
-      <section className="mt-10 w-full rounded-3xl bg-card p-5 shadow-glow">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <Sparkles className="size-5 text-primary" /> Add a photo from the internet
+      <section className="mt-10 w-full rounded-3xl bg-card p-5 text-center shadow-glow">
+        <h2 className="flex items-center justify-center gap-2 text-lg font-semibold">
+          <Sparkles className="size-5 text-primary" /> Want to add your own favorite photo?
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Find a photo you love, right-click or long-press it, choose "Copy image address", and paste it here.
+          Upload a photo you love and it will pop up at random next time you feel down.
         </p>
-        <p className="mt-4 text-sm font-medium">Find photos of your favorites:</p>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {FAVORITES.map((name) => (
-            <a
-              key={name}
-              href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + " kpop")}`}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setCaption(name)}
-              className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-            >
-              {name}
-            </a>
-          ))}
-        </div>
-        <form
-          className="mt-4 flex flex-col gap-3"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!isImageUrl(url)) {
-              toast.error("That doesn't look like a link. It should start with https://");
-              return;
-            }
-            add.mutate();
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/*"
+          aria-label="Choose a photo"
+          className="hidden"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) upload.mutate(file);
+            e.target.value = "";
           }}
-        >
-          <Input aria-label="Photo link" placeholder="https://…" value={url} onChange={(e) => setUrl(e.target.value)} />
-          <Input aria-label="Who is it?" placeholder="Who is it? (optional)" value={caption} onChange={(e) => setCaption(e.target.value)} />
-          <Button type="submit" disabled={add.isPending} className="rounded-full">
-            <Plus /> Add photo
-          </Button>
-        </form>
+        />
+        <Button className="mt-4 w-full rounded-full" disabled={upload.isPending} onClick={() => fileRef.current?.click()}>
+          <Upload /> {upload.isPending ? "Uploading…" : "Yes, upload a photo"}
+        </Button>
       </section>
 
       {photos.length > 0 && (

@@ -31,5 +31,5 @@ use the editor.
 
 ## Project rules
 - "I feel down" fetches a random free photo of one member of a favorite group (title must name the member) from Wikimedia Commons in the browser (no key needed, CORS via origin=*); saved links are the fallback.
-- Photos are stored as internet image links in public.photos (link kept in the `path` column); no file uploads, because the user chose to collect photos from the web.
+- User photos are uploaded to the private "favorite-photos" bucket; public.photos.path holds "storage:<file>" (shown via signed URLs) or a legacy web link. Public buckets are blocked by workspace policy. Saved photos show ~50% of taps.
 - No sign-in: it is a personal app, so photos table allows anonymous read/add/delete.

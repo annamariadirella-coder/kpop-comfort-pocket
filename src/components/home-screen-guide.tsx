@@ -15,12 +15,14 @@ export function HomeScreenGuide() {
   const [installed, setInstalled] = useState(true);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installing, setInstalling] = useState(false);
+  const [showArrow, setShowArrow] = useState(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches ||
       ("standalone" in navigator && navigator.standalone === true);
     let dismissed: string | null = null;
     try { dismissed = localStorage.getItem(HOME_SCREEN_GUIDE_KEY); } catch { /* Storage can be unavailable in private browsers. */ }
+    try { setShowArrow(!standalone && localStorage.getItem("bias-hug:install-arrow-seen") !== "yes"); } catch { setShowArrow(!standalone); }
     setPlatform(phonePlatform(navigator.userAgent, navigator.maxTouchPoints));
     setInstalled(standalone);
     setOpen(shouldShowHomeScreenGuide(standalone, dismissed));
@@ -43,7 +45,18 @@ export function HomeScreenGuide() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!showArrow || open || installed) return;
+    const timer = window.setTimeout(() => {
+      setShowArrow(false);
+      try { localStorage.setItem("bias-hug:install-arrow-seen", "yes"); } catch { /* Optional tutorial storage. */ }
+    }, 12000);
+    return () => window.clearTimeout(timer);
+  }, [showArrow, open, installed]);
+
   async function install() {
+    setShowArrow(false);
+    try { localStorage.setItem("bias-hug:install-arrow-seen", "yes"); } catch { /* Optional tutorial storage. */ }
     if (!installPrompt) {
       setOpen(true);
       return;
@@ -83,6 +96,20 @@ export function HomeScreenGuide() {
         >
           <Download aria-hidden="true" />
         </Button>
+      )}
+      {!installed && !open && showArrow && (
+        <svg
+          viewBox="0 0 96 100"
+          className="install-tutorial-arrow pointer-events-none fixed right-4 top-16 z-40 h-24 w-24 text-primary"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M10 88 C64 88 78 52 78 5 M65 19 L78 5 L90 19" />
+        </svg>
       )}
     <Dialog open={open} onOpenChange={dismiss}>
       <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">

@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Bell, BellOff, Heart, X } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { registerPushToken, unregisterPushToken } from "@/lib/push.functions";
 import { disablePush, enablePush } from "@/lib/push-client";
 import { isPhoneDevice } from "@/lib/phone";
+import { REMINDERS_DISABLED_KEY, shouldAutoEnableReminders } from "@/lib/reminder-preference";
 import { Button } from "@/components/ui/button";
 import { HomeScreenGuide } from "@/components/home-screen-guide";
 import { MEMBERS, fetchInternetPhoto } from "@/lib/photos";
@@ -45,35 +46,44 @@ function Index() {
   const [push, setPush] = useState<"idle" | "saving" | "on">("idle");
   const [offBusy, setOffBusy] = useState(false);
   const [phone, setPhone] = useState(false);
+  const remindersInitialized = useRef(false);
 
   useEffect(() => {
-    setPhone(isPhoneDevice());
-    if (localStorage.getItem("bias-hug-push")) setPush("on");
+    if (remindersInitialized.current) return;
+    remindersInitialized.current = true;
+    const onPhone = isPhoneDevice();
+    setPhone(onPhone);
+    const token = localStorage.getItem("bias-hug-push");
+    if (token) setPush("on");
+    const permission = "Notification" in window ? Notification.permission : "unsupported";
+    if (shouldAutoEnableReminders(onPhone, permission, token, localStorage.getItem(REMINDERS_DISABLED_KEY))) {
+      void turnOnReminders(true);
+    }
   }, []);
 
-  async function turnOnReminders() {
+  async function turnOnReminders(silent = false) {
     setPush("saving");
-    const result = await enablePush();
-    if (result.status === "registered") {
-      try {
+    try {
+      const result = await enablePush();
+      if (result.status === "registered") {
         await saveToken({ data: { token: result.token } });
         localStorage.setItem("bias-hug-push", result.token);
+        localStorage.removeItem(REMINDERS_DISABLED_KEY);
         setPush("on");
-        toast.success("Done! I'll ask how you are at 9:00 and 23:00 💗");
-      } catch {
-        setPush("idle");
-        toast.error("Couldn't save your reminders. Try again?");
+        return;
       }
-      return;
+      setPush("idle");
+      const copy = {
+        "open-in-new-tab": "Open this page in its own tab, then tap the button again.",
+        denied: "Please allow notifications in your browser's site settings, then try again.",
+        unsupported: "This browser can't show notifications. On iPhone, add Bias Hug to your Home Screen first.",
+        "not-configured": "Reminders aren't set up yet.",
+      } as const;
+      if (!silent) toast.error(copy[result.status]);
+    } catch {
+      setPush("idle");
+      if (!silent) toast.error("Couldn't save your reminders. Try again?");
     }
-    setPush("idle");
-    const copy = {
-      "open-in-new-tab": "Open this page in its own tab, then tap the button again.",
-      denied: "Please allow notifications in your browser's site settings, then try again.",
-      unsupported: "This browser can't show notifications.",
-      "not-configured": "Reminders aren't set up yet.",
-    } as const;
-    toast.error(copy[result.status]);
   }
 
   async function turnOffReminders() {
@@ -83,8 +93,8 @@ function Index() {
       if (token) await removeToken({ data: { token } });
       await disablePush();
       localStorage.removeItem("bias-hug-push");
+      localStorage.setItem(REMINDERS_DISABLED_KEY, "yes");
       setPush("idle");
-      toast.success("Reminders are off. I'll be here when you need me 💗");
     } catch {
       toast.error("Couldn't turn off reminders. Try again?");
     } finally {
@@ -133,26 +143,16 @@ function Index() {
       </button>
 
       {phone && (
-        <section className="mt-10 w-full rounded-3xl bg-card p-5 text-center shadow-glow">
-          <h2 className="flex items-center justify-center gap-2 text-lg font-semibold">
-            <Bell className="size-5 text-primary" /> Want a little check-in?
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            I can ask how you are twice a day, at 9:00 and 23:00.
-          </p>
-          {push === "on" ? (
-            <div className="mt-4">
-              <p className="text-sm font-semibold text-primary">Reminders are on 💗</p>
-              <Button variant="outline" className="mt-3 w-full rounded-full" disabled={offBusy} onClick={() => void turnOffReminders()}>
-                <BellOff /> {offBusy ? "Turning off…" : "Turn off reminders"}
-              </Button>
-            </div>
-          ) : (
-            <Button className="mt-4 w-full rounded-full" disabled={push === "saving"} onClick={() => void turnOnReminders()}>
-              <Bell /> {push === "saving" ? "Turning on…" : "Yes, ask me how I am"}
-            </Button>
-          )}
-        </section>
+        <Button
+          variant="outline"
+          className="mt-10 min-w-56 rounded-full"
+          disabled={offBusy || push === "saving"}
+          aria-pressed={push === "on"}
+          onClick={() => push === "on" ? void turnOffReminders() : void turnOnReminders()}
+        >
+          {push === "on" ? <BellOff /> : <Bell />}
+          {offBusy ? "Turning off…" : push === "saving" ? "Turning on…" : push === "on" ? "Turn off notifications" : "Turn on notifications"}
+        </Button>
       )}
 
       {shown && (

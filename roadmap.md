@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Aggiungere una freccia blu animata verso l’icona di installazione
+- [x] Sostituire il riquadro notifiche con un pulsante sulla Home e attivazione automatica solo con consenso già concesso
+- [x] Verificare freccia, regole di attivazione, disattivazione con token di prova e preferenza salvata; la ricezione reale richiede una prova sul telefono
+
 - [x] Aggiungere un’icona di installazione con richiesta diretta quando disponibile e istruzioni iOS come alternativa
 
 - [x] Collegare Firebase per le notifiche

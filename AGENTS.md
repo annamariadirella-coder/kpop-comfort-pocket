@@ -33,3 +33,4 @@ use the editor.
 - "I feel down" fetches a random free photo of one member of a favorite group (title must name the member) from Wikimedia Commons in the browser (no key needed, CORS via origin=*); saved links are the fallback.
 - Photos table and "favorite-photos" bucket have no anon/authenticated access: listing, upload and removal go through server functions in src/lib/storage.functions.ts (service role, signed URLs). Public buckets are blocked by workspace policy. Saved photos show ~50% of taps.
 - No sign-in: it is a personal app; server functions are callable by anyone with the app link.
+- Home-screen install is manifest-only (public/manifest.webmanifest + icons), no service worker; offline was not requested.

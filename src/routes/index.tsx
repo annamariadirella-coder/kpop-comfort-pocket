@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Bias Hug — K-pop comfort on tap" },
-      { name: "description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop bias." },
+      { name: "description", content: "Feeling blue? Tap the heart and get a photo of your favorite K-pop bias." },
       { property: "og:title", content: "Bias Hug — K-pop comfort on tap" },
-      { property: "og:description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop bias." },
+      { property: "og:description", content: "Feeling blue? Tap the heart and get a photo of your favorite K-pop bias." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -94,7 +94,7 @@ function Index() {
 
   const [searching, setSearching] = useState(false);
 
-  async function feelDown() {
+  async function feelBlue() {
     const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)] ?? CHEERS[0]!;
     setSearching(true);
     try {
@@ -120,16 +120,16 @@ function Index() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-5 py-10">
       <HomeScreenGuide />
       <h1 className="text-4xl font-bold tracking-tight text-primary">Bias Hug</h1>
-      <p className="mt-1 text-center text-muted-foreground">Feeling down? Your bias has you.</p>
+      <p className="mt-1 text-center text-muted-foreground">Feeling blue? Your bias has you.</p>
 
       <button
         type="button"
-        onClick={() => void feelDown()}
+        onClick={() => void feelBlue()}
         disabled={searching}
         className="mt-10 flex size-56 flex-col items-center justify-center gap-2 rounded-full bg-gradient-primary text-primary-foreground shadow-glow transition-transform active:scale-95 hover:scale-105"
       >
         <Heart className="size-16 fill-current" />
-        <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel down"}</span>
+        <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel blue"}</span>
       </button>
 
       {phone && (
@@ -163,7 +163,7 @@ function Index() {
               <p className="text-xl font-semibold text-primary">{shown.caption}</p>
               <p className="mt-1 text-lg">{shown.cheer}</p>
               <div className="mt-4 flex gap-2">
-                <Button variant="secondary" className="flex-1 rounded-full" onClick={() => void feelDown()} disabled={searching}>
+                <Button variant="secondary" className="flex-1 rounded-full" onClick={() => void feelBlue()} disabled={searching}>
                   <Heart /> Another one
                 </Button>
                 <Button variant="outline" className="flex-1 rounded-full" onClick={() => setShown(null)}>

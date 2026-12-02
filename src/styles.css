@@ -76,26 +76,26 @@
 
 :root {
   --radius: 1.5rem;
-  --background: oklch(0.97 0.025 340);
-  --foreground: oklch(0.28 0.08 320);
+  --background: oklch(0.97 0.025 250);
+  --foreground: oklch(0.28 0.06 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.28 0.08 320);
+  --card-foreground: oklch(0.28 0.06 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.28 0.08 320);
-  --primary: oklch(0.65 0.22 350);
-  --primary-foreground: oklch(0.99 0.01 340);
-  --primary-glow: oklch(0.72 0.17 300);
-  --secondary: oklch(0.93 0.05 300);
-  --secondary-foreground: oklch(0.35 0.1 300);
-  --muted: oklch(0.94 0.03 330);
-  --muted-foreground: oklch(0.5 0.06 320);
-  --accent: oklch(0.9 0.08 85);
-  --accent-foreground: oklch(0.3 0.08 60);
+  --popover-foreground: oklch(0.28 0.06 255);
+  --primary: oklch(0.62 0.19 250);
+  --primary-foreground: oklch(0.99 0.01 250);
+  --primary-glow: oklch(0.72 0.13 205);
+  --secondary: oklch(0.93 0.045 230);
+  --secondary-foreground: oklch(0.35 0.08 245);
+  --muted: oklch(0.94 0.025 240);
+  --muted-foreground: oklch(0.5 0.05 250);
+  --accent: oklch(0.9 0.06 200);
+  --accent-foreground: oklch(0.3 0.07 235);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.04 330);
-  --input: oklch(0.9 0.04 330);
-  --ring: oklch(0.65 0.22 350);
+  --border: oklch(0.9 0.03 240);
+  --input: oklch(0.9 0.03 240);
+  --ring: oklch(0.62 0.19 250);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -110,7 +110,7 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --gradient-sky: radial-gradient(circle at 20% 10%, oklch(0.92 0.08 300) 0, transparent 45%), radial-gradient(circle at 85% 30%, oklch(0.93 0.07 350) 0, transparent 40%), radial-gradient(circle at 50% 95%, oklch(0.95 0.06 85) 0, transparent 45%);
+  --gradient-sky: radial-gradient(circle at 20% 10%, oklch(0.92 0.07 230) 0, transparent 45%), radial-gradient(circle at 85% 30%, oklch(0.93 0.06 200) 0, transparent 40%), radial-gradient(circle at 50% 95%, oklch(0.95 0.05 265) 0, transparent 45%);
   --shadow-glow: 0 20px 50px -15px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 

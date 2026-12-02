@@ -22,6 +22,8 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const FAVORITES = ["Stray Kids","BTS","ATEEZ","G-Dragon","Astro","SEVENTEEN","SHINee","NCT","EXO","BTOB","TXT","RIIZE","BIGBANG"];
+
 const CHEERS = [
   "You're doing amazing, sweetie 💖",
   "Fighting! 화이팅!",
@@ -97,6 +99,21 @@ function Index() {
         <p className="mt-1 text-sm text-muted-foreground">
           Find a photo you love, right-click or long-press it, choose "Copy image address", and paste it here.
         </p>
+        <p className="mt-4 text-sm font-medium">Find photos of your favorites:</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {FAVORITES.map((name) => (
+            <a
+              key={name}
+              href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + " kpop")}`}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setCaption(name)}
+              className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+            >
+              {name}
+            </a>
+          ))}
+        </div>
         <form
           className="mt-4 flex flex-col gap-3"
           onSubmit={(e) => {

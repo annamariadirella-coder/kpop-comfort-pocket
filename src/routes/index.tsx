@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { removeStoredPhoto, uploadPhoto } from "@/lib/storage.functions";
 import { Button } from "@/components/ui/button";
+import { HomeScreenGuide } from "@/components/home-screen-guide";
 import { MEMBERS, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
@@ -98,6 +99,7 @@ function Index() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-5 py-10">
+      <HomeScreenGuide />
       <h1 className="text-4xl font-bold tracking-tight text-primary">Bias Hug</h1>
       <p className="mt-1 text-center text-muted-foreground">Feeling down? Your idols have you.</p>
 

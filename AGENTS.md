@@ -34,3 +34,4 @@ use the editor.
 - Photos table and "favorite-photos" bucket have no anon/authenticated access: listing, upload and removal go through server functions in src/lib/storage.functions.ts (service role, signed URLs). Public buckets are blocked by workspace policy. Saved photos show ~50% of taps.
 - No sign-in: it is a personal app; server functions are callable by anyone with the app link.
 - Home-screen install is manifest-only (public/manifest.webmanifest + icons), no service worker; offline was not requested.
+- Keep first-launch home-screen guidance in a browser-hydrated dialog with local dismissal storage; skip it in standalone mode so installed-app launches stay unobstructed.

@@ -33,5 +33,6 @@ use the editor.
 - "I feel down" fetches a random free photo of one member of a favorite group (title must name the member) from Wikimedia Commons in the browser (no key needed, CORS via origin=*); saved links are the fallback.
 - Photos table and "favorite-photos" bucket have no anon/authenticated access: listing, upload and removal go through server functions in src/lib/storage.functions.ts (service role, signed URLs). Public buckets are blocked by workspace policy. Saved photos show ~50% of taps.
 - No sign-in: it is a personal app; server functions are callable by anyone with the app link.
-- Home-screen install is manifest-only (public/manifest.webmanifest + icons), no service worker; offline was not requested.
+- Home-screen install is manifest-only (public/manifest.webmanifest + icons), no app-shell service worker; offline was not requested. Push uses a separate Firebase messaging worker (public/firebase-messaging-sw.js).
+- Push reminders "Come stai?" run at 09:00 and 23:00 Italian time (cron 08:00/22:00 UTC) via src/routes/api/public/jobs/check-in.ts (authenticateCronRequest) and the Firebase connector gateway; tokens live in public.push_tokens (service role only) and register through src/lib/push.functions.ts. The reminders card is offered only on phones (isPhoneDevice in src/lib/phone.ts).
 - Keep first-launch home-screen guidance in a browser-hydrated dialog with local dismissal storage; skip it in standalone mode so installed-app launches stay unobstructed.

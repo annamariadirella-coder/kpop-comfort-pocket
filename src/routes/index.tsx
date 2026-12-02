@@ -7,6 +7,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { removeStoredPhoto, uploadPhoto } from "@/lib/storage.functions";
 import { registerPushToken } from "@/lib/push.functions";
 import { enablePush } from "@/lib/push-client";
+import { isPhoneDevice } from "@/lib/phone";
 import { Button } from "@/components/ui/button";
 import { HomeScreenGuide } from "@/components/home-screen-guide";
 import { MEMBERS, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
@@ -67,8 +68,10 @@ function Index() {
 
   const saveToken = useServerFn(registerPushToken);
   const [push, setPush] = useState<"idle" | "saving" | "on">("idle");
+  const [phone, setPhone] = useState(false);
 
   useEffect(() => {
+    setPhone(isPhoneDevice());
     if (localStorage.getItem("bias-hug-push")) setPush("on");
   }, []);
 
@@ -174,21 +177,23 @@ function Index() {
         </Button>
       </section>
 
-      <section className="mt-6 w-full rounded-3xl bg-card p-5 text-center shadow-glow">
-        <h2 className="flex items-center justify-center gap-2 text-lg font-semibold">
-          <Bell className="size-5 text-primary" /> Want a little check-in?
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          I can ask how you are twice a day, at 9:00 and 23:00.
-        </p>
-        {push === "on" ? (
-          <p className="mt-4 text-sm font-semibold text-primary">Reminders are on 💗</p>
-        ) : (
-          <Button className="mt-4 w-full rounded-full" disabled={push === "saving"} onClick={() => void turnOnReminders()}>
-            <Bell /> {push === "saving" ? "Turning on…" : "Yes, ask me how I am"}
-          </Button>
-        )}
-      </section>
+      {phone && (
+        <section className="mt-6 w-full rounded-3xl bg-card p-5 text-center shadow-glow">
+          <h2 className="flex items-center justify-center gap-2 text-lg font-semibold">
+            <Bell className="size-5 text-primary" /> Want a little check-in?
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            I can ask how you are twice a day, at 9:00 and 23:00.
+          </p>
+          {push === "on" ? (
+            <p className="mt-4 text-sm font-semibold text-primary">Reminders are on 💗</p>
+          ) : (
+            <Button className="mt-4 w-full rounded-full" disabled={push === "saving"} onClick={() => void turnOnReminders()}>
+              <Bell /> {push === "saving" ? "Turning on…" : "Yes, ask me how I am"}
+            </Button>
+          )}
+        </section>
+      )}
 
       {photos.length > 0 && (
         <section className="mt-6 w-full">

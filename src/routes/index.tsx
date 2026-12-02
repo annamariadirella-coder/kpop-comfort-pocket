@@ -6,7 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { registerPushToken, unregisterPushToken } from "@/lib/push.functions";
 import { disablePush, enablePush } from "@/lib/push-client";
 import { isPhoneDevice } from "@/lib/phone";
-import { REMINDERS_DISABLED_KEY, shouldAutoEnableReminders } from "@/lib/reminder-preference";
+import { REMINDERS_DISABLED_KEY, REMINDERS_HINT_KEY, shouldAutoEnableReminders, shouldShowRemindersHint } from "@/lib/reminder-preference";
 import { Button } from "@/components/ui/button";
 import { HomeScreenGuide } from "@/components/home-screen-guide";
 import { MEMBERS, fetchInternetPhoto } from "@/lib/photos";
@@ -46,6 +46,8 @@ function Index() {
   const [push, setPush] = useState<"idle" | "saving" | "on">("idle");
   const [offBusy, setOffBusy] = useState(false);
   const [phone, setPhone] = useState(false);
+  const [installStepDone, setInstallStepDone] = useState(false);
+  const [hintDismissed, setHintDismissed] = useState(false);
   const remindersInitialized = useRef(false);
 
   useEffect(() => {
@@ -55,6 +57,7 @@ function Index() {
     setPhone(onPhone);
     const token = localStorage.getItem("bias-hug-push");
     if (token) setPush("on");
+    setHintDismissed(localStorage.getItem(REMINDERS_HINT_KEY) === "yes");
     const permission = "Notification" in window ? Notification.permission : "unsupported";
     if (shouldAutoEnableReminders(onPhone, permission, token, localStorage.getItem(REMINDERS_DISABLED_KEY))) {
       void turnOnReminders(true);
@@ -70,6 +73,7 @@ function Index() {
         localStorage.setItem("bias-hug-push", result.token);
         localStorage.removeItem(REMINDERS_DISABLED_KEY);
         setPush("on");
+        dismissHint();
         return;
       }
       setPush("idle");
@@ -102,6 +106,18 @@ function Index() {
     }
   }
 
+  function dismissHint() {
+    setHintDismissed(true);
+    localStorage.setItem(REMINDERS_HINT_KEY, "yes");
+  }
+
+  const showHint = shouldShowRemindersHint({
+    phone,
+    installStepDone,
+    hintDismissed,
+    pushOn: push === "on",
+  });
+
   const [searching, setSearching] = useState(false);
 
   async function feelBlue() {
@@ -128,7 +144,7 @@ function Index() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-5 py-10">
-      <HomeScreenGuide />
+      <HomeScreenGuide onInstallStepDone={() => setInstallStepDone(true)} />
       <h1 className="text-4xl font-bold tracking-tight text-primary">Bias Hug</h1>
       <p className="mt-1 text-center text-muted-foreground">Feeling blue? Your bias has you.</p>
 
@@ -142,17 +158,44 @@ function Index() {
         <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel blue"}</span>
       </button>
 
-      {phone && (
-        <Button
-          variant="outline"
-          className="mt-10 min-w-56 rounded-full"
-          disabled={offBusy || push === "saving"}
-          aria-pressed={push === "on"}
-          onClick={() => push === "on" ? void turnOffReminders() : void turnOnReminders()}
-        >
-          {push === "on" ? <BellOff /> : <Bell />}
-          {offBusy ? "Turning off…" : push === "saving" ? "Turning on…" : push === "on" ? "Turn off notifications" : "Turn on notifications"}
-        </Button>
+      {phone && (push === "on" || installStepDone) && (
+        <div className="mt-10 flex w-full flex-col items-center">
+          {showHint && (
+            <div className="animate-pop-in w-full max-w-xs rounded-2xl border border-primary/25 bg-card/95 p-4 text-center shadow-glow">
+              <p className="text-sm font-semibold text-primary">Turn on notifications so I can check in on you 💙</p>
+              <p className="mt-1 text-xs text-muted-foreground">Two little questions a day, at 9:00 and 23:00. You can turn them off any time.</p>
+            </div>
+          )}
+          {showHint && (
+            <svg
+              viewBox="0 0 96 80"
+              className="reminder-hint-arrow pointer-events-none my-1 h-8 w-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M48 8 V56 M30 38 L48 58 L66 38" />
+            </svg>
+          )}
+          <Button
+            variant="outline"
+            className="min-w-56 rounded-full"
+            disabled={offBusy || push === "saving"}
+            aria-pressed={push === "on"}
+            onClick={() => push === "on" ? void turnOffReminders() : void turnOnReminders()}
+          >
+            {push === "on" ? <BellOff /> : <Bell />}
+            {offBusy ? "Turning off…" : push === "saving" ? "Turning on…" : push === "on" ? "Turn off notifications" : showHint ? "Yes, check in on me" : "Turn on notifications"}
+          </Button>
+          {showHint && (
+            <button type="button" onClick={dismissHint} className="mt-2 text-xs text-muted-foreground underline">
+              Not now
+            </button>
+          )}
+        </div>
       )}
 
       {shown && (

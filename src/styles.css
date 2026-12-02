@@ -183,10 +183,14 @@
   50% { transform: translateY(0); }
 }
 
-.install-tutorial-arrow {
+.install-tutorial-arrow,
+.reminder-hint-arrow {
   animation: point-to-install 1s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .install-tutorial-arrow { animation: none; }
+  .install-tutorial-arrow,
+  .reminder-hint-arrow {
+    animation: none;
+  }
 }

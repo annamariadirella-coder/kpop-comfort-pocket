@@ -1,31 +1,46 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Download, House, Share, EllipsisVertical, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { HOME_SCREEN_GUIDE_KEY, phonePlatform, shouldShowHomeScreenGuide } from "@/lib/home-screen";
+import {
+  HOME_SCREEN_GUIDE_KEY,
+  INSTALL_ARROW_SEEN_KEY,
+  installStepFinished,
+  phonePlatform,
+  shouldShowHomeScreenGuide,
+} from "@/lib/home-screen";
 
 interface InstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-export function HomeScreenGuide() {
+export function HomeScreenGuide({ onInstallStepDone }: { onInstallStepDone?: () => void }) {
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState<"ios" | "android" | "other">("other");
   const [installed, setInstalled] = useState(true);
+  const [ready, setReady] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [installing, setInstalling] = useState(false);
   const [showArrow, setShowArrow] = useState(false);
+  const [arrowSeen, setArrowSeen] = useState(false);
+  const told = useRef(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches ||
       ("standalone" in navigator && navigator.standalone === true);
     let dismissed: string | null = null;
-    try { dismissed = localStorage.getItem(HOME_SCREEN_GUIDE_KEY); } catch { /* Storage can be unavailable in private browsers. */ }
-    try { setShowArrow(!standalone && localStorage.getItem("bias-hug:install-arrow-seen") !== "yes"); } catch { setShowArrow(!standalone); }
+    let arrowSeenStored: string | null = null;
+    try {
+      dismissed = localStorage.getItem(HOME_SCREEN_GUIDE_KEY);
+      arrowSeenStored = localStorage.getItem(INSTALL_ARROW_SEEN_KEY);
+    } catch { /* Storage can be unavailable in private browsers. */ }
     setPlatform(phonePlatform(navigator.userAgent, navigator.maxTouchPoints));
     setInstalled(standalone);
     setOpen(shouldShowHomeScreenGuide(standalone, dismissed));
+    setArrowSeen(arrowSeenStored === "yes");
+    setShowArrow(!standalone && arrowSeenStored !== "yes");
+    setReady(true);
     function capturePrompt(event: Event) {
       event.preventDefault();
       if ("prompt" in event && "userChoice" in event) {
@@ -47,16 +62,25 @@ export function HomeScreenGuide() {
 
   useEffect(() => {
     if (!showArrow || open || installed) return;
-    const timer = window.setTimeout(() => {
-      setShowArrow(false);
-      try { localStorage.setItem("bias-hug:install-arrow-seen", "yes"); } catch { /* Optional tutorial storage. */ }
-    }, 12000);
+    const timer = window.setTimeout(() => markArrowSeen(), 12000);
     return () => window.clearTimeout(timer);
   }, [showArrow, open, installed]);
 
-  async function install() {
+  useEffect(() => {
+    if (!ready || told.current) return;
+    if (!installStepFinished(installed, open, arrowSeen)) return;
+    told.current = true;
+    onInstallStepDone?.();
+  }, [ready, installed, open, arrowSeen, onInstallStepDone]);
+
+  function markArrowSeen() {
     setShowArrow(false);
-    try { localStorage.setItem("bias-hug:install-arrow-seen", "yes"); } catch { /* Optional tutorial storage. */ }
+    setArrowSeen(true);
+    try { localStorage.setItem(INSTALL_ARROW_SEEN_KEY, "yes"); } catch { /* Optional tutorial storage. */ }
+  }
+
+  async function install() {
+    markArrowSeen();
     if (!installPrompt) {
       setOpen(true);
       return;
@@ -111,14 +135,14 @@ export function HomeScreenGuide() {
           <path d="M10 88 C64 88 78 52 78 5 M65 19 L78 5 L90 19" />
         </svg>
       )}
-    <Dialog open={open} onOpenChange={dismiss}>
-      <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">
-        <DialogHeader className="text-left">
-          <Smartphone className="mb-2 size-8 text-primary" aria-hidden="true" />
-          <DialogTitle className="pr-5 text-2xl tracking-normal">Bias Hug on your Home Screen</DialogTitle>
-          <DialogDescription>A little hug, just a tap away.</DialogDescription>
-        </DialogHeader>
-        {platform === "other" && <p className="text-sm text-muted-foreground">Open the app link on your phone, then follow the steps below.</p>}
+      <Dialog open={open} onOpenChange={dismiss}>
+        <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">
+          <DialogHeader className="text-left">
+            <Smartphone className="mb-2 size-8 text-primary" aria-hidden="true" />
+            <DialogTitle className="pr-5 text-2xl tracking-normal">Bias Hug on your Home Screen</DialogTitle>
+            <DialogDescription>A little hug, just a tap away.</DialogDescription>
+          </DialogHeader>
+          {platform === "other" && <p className="text-sm text-muted-foreground">Open the app link on your phone, then follow the steps below.</p>}
           <section>
             <h2 className="mb-2 font-semibold">iOS · iPhone / iPad · Safari</h2>
             <ol className="list-decimal space-y-2 pl-5 text-sm">
@@ -135,15 +159,15 @@ export function HomeScreenGuide() {
               <li>Choose <strong>Add to Home Screen</strong> or <strong>Install app</strong>, if available, and confirm.</li>
             </ol>
           </section>
-        <p className="text-sm text-muted-foreground">Opened the link in WhatsApp or Instagram? Open it in Safari or Chrome first. You’ll then find the Bias Hug icon on your Home Screen.</p>
-        {installPrompt && (
-          <Button className="w-full rounded-full" disabled={installing} onClick={() => void install()}>
-            <Download /> {installing ? "Installing…" : "Install Bias Hug"}
-          </Button>
-        )}
-        <Button variant={installPrompt ? "outline" : "default"} className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Got it</Button>
-      </DialogContent>
-    </Dialog>
+          <p className="text-sm text-muted-foreground">Opened the link in WhatsApp or Instagram? Open it in Safari or Chrome first. You’ll then find the Bias Hug icon on your Home Screen.</p>
+          {installPrompt && (
+            <Button className="w-full rounded-full" disabled={installing} onClick={() => void install()}>
+              <Download /> {installing ? "Installing…" : "Install Bias Hug"}
+            </Button>
+          )}
+          <Button variant={installPrompt ? "outline" : "default"} className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Got it</Button>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

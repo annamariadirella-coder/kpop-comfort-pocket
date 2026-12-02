@@ -10,9 +10,11 @@ export function NotificationsBlockedDialog({ open, onOpenChange, onAllowed }: {
   onAllowed: () => void;
 }) {
   const [platform, setPlatform] = useState<"ios" | "android" | "other">("other");
+  const [installed, setInstalled] = useState(false);
 
   useEffect(() => {
     setPlatform(phonePlatform(navigator.userAgent, navigator.maxTouchPoints));
+    setInstalled(window.matchMedia("(display-mode: standalone)").matches);
   }, []);
 
   useEffect(() => {
@@ -41,12 +43,21 @@ export function NotificationsBlockedDialog({ open, onOpenChange, onAllowed }: {
         {platform !== "ios" && (
           <section>
             <h2 className="mb-2 font-semibold">Android · Chrome</h2>
+            {installed ? (
+              <ol className="list-decimal space-y-2 pl-5 text-sm">
+                <li>Go to your Home Screen and <strong>press and hold</strong> the Bias Hug icon.</li>
+                <li>Tap <strong>App info</strong> (or the ⓘ icon) → <strong>Notifications</strong>.</li>
+                <li>Turn notifications <strong>on</strong>, then come back to Bias Hug.</li>
+                <li>Don’t see it? Open the <strong>Chrome</strong> app, tap <EllipsisVertical className="inline size-4 text-primary" aria-label="three-dot menu" /> → <strong>Settings</strong> → <strong>Site settings</strong> → <strong>Notifications</strong>, and set Bias Hug’s site to <strong>Allow</strong>.</li>
+              </ol>
+            ) : (
             <ol className="list-decimal space-y-2 pl-5 text-sm">
               <li>Open <strong>Chrome</strong> and tap the <EllipsisVertical className="inline size-4 text-primary" aria-label="three-dot menu" /> menu at the top right.</li>
               <li>Go to <strong>Settings</strong> → <strong>Site settings</strong> → <strong>Notifications</strong>.</li>
               <li>Find <strong>kpop-comfort-pocket.lovable.app</strong> under Blocked, tap it and choose <strong>Allow</strong>.</li>
               <li>Come back to Bias Hug.</li>
             </ol>
+            )}
           </section>
         )}
         {platform !== "android" && (

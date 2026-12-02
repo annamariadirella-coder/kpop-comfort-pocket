@@ -26,35 +26,31 @@ export function HomeScreenGuide() {
 
   return (
     <Dialog open={open} onOpenChange={dismiss}>
-      <DialogContent lang="it" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">
+      <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">
         <DialogHeader className="text-left">
           <Smartphone className="mb-2 size-8 text-primary" aria-hidden="true" />
-          <DialogTitle className="pr-5 text-2xl tracking-normal">Bias Hug nella tua Home</DialogTitle>
-          <DialogDescription>Un’icona sul telefono, per ritrovare il tuo piccolo abbraccio quando vuoi.</DialogDescription>
+          <DialogTitle className="pr-5 text-2xl tracking-normal">Bias Hug on your Home Screen</DialogTitle>
+          <DialogDescription>A little hug, just a tap away.</DialogDescription>
         </DialogHeader>
-        {platform === "other" && <p className="text-sm text-muted-foreground">Apri il link dell’app sul telefono, poi segui questi passaggi.</p>}
-        {platform !== "android" && (
+        {platform === "other" && <p className="text-sm text-muted-foreground">Open the app link on your phone, then follow the steps below.</p>}
           <section>
-            <h2 className="mb-2 font-semibold">iPhone · Safari</h2>
+            <h2 className="mb-2 font-semibold">iOS · iPhone / iPad · Safari</h2>
             <ol className="list-decimal space-y-2 pl-5 text-sm">
-              <li>Apri il link dell’app in <strong>Safari</strong>.</li>
-              <li>Tocca <Share className="inline size-4 text-primary" aria-hidden="true" /> <strong>Condividi</strong> (nel menu, se non lo vedi).</li>
-              <li>Scegli <strong>Aggiungi alla schermata Home</strong>, lascia attivo “Apri come app web” se compare, poi tocca <strong>Aggiungi</strong>.</li>
+              <li>Open the app link in <strong>Safari</strong>.</li>
+              <li>Tap <Share className="inline size-4 text-primary" aria-hidden="true" /> <strong>Share</strong> (check the menu if you don’t see it).</li>
+              <li>Choose <strong>Add to Home Screen</strong>, keep <strong>Open as Web App</strong> on if shown, then tap <strong>Add</strong>.</li>
             </ol>
           </section>
-        )}
-        {platform !== "ios" && (
           <section>
             <h2 className="mb-2 font-semibold">Android · Chrome</h2>
             <ol className="list-decimal space-y-2 pl-5 text-sm">
-              <li>Apri il link dell’app in <strong>Chrome</strong>.</li>
-              <li>Tocca il menu <EllipsisVertical className="inline size-4 text-primary" aria-label="tre puntini" /> in alto a destra.</li>
-              <li>Scegli <strong>Aggiungi a schermata Home</strong> oppure <strong>Installa app</strong>, se disponibile, e conferma.</li>
+              <li>Open the app link in <strong>Chrome</strong>.</li>
+              <li>Tap the <EllipsisVertical className="inline size-4 text-primary" aria-label="three-dot menu" /> menu in the top-right corner.</li>
+              <li>Choose <strong>Add to Home Screen</strong> or <strong>Install app</strong>, if available, and confirm.</li>
             </ol>
           </section>
-        )}
-        <p className="text-sm text-muted-foreground">Se hai aperto il link da WhatsApp o Instagram, aprilo prima nel browser del telefono. Poi ritroverai l’icona Bias Hug nella Home.</p>
-        <Button className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Ho capito</Button>
+        <p className="text-sm text-muted-foreground">Opened the link in WhatsApp or Instagram? Open it in Safari or Chrome first. You’ll then find the Bias Hug icon on your Home Screen.</p>
+        <Button className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Got it</Button>
       </DialogContent>
     </Dialog>
   );

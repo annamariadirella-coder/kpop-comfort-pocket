@@ -36,6 +36,13 @@
       "when": 1796222726717,
       "tag": "0004_lock_photos_to_server",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796225579260,
+      "tag": "0005_create_push_tokens",
+      "breakpoints": true
     }
   ]
 }

@@ -4,10 +4,9 @@ import { useRef, useState } from "react";
 import { Heart, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
-import { removeStoredPhoto } from "@/lib/storage.functions";
-import { supabase } from "@/integrations/supabase/client";
+import { removeStoredPhoto, uploadPhoto } from "@/lib/storage.functions";
 import { Button } from "@/components/ui/button";
-import { MEMBERS, PHOTO_BUCKET, STORAGE_PREFIX, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
+import { MEMBERS, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,17 +39,14 @@ function Index() {
   const [shown, setShown] = useState<{ photo: Photo; cheer: string } | null>(null);
   const [manage, setManage] = useState(false);
   const removePhoto = useServerFn(removeStoredPhoto);
+  const sendPhoto = useServerFn(uploadPhoto);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const upload = useMutation({
     mutationFn: async (file: File) => {
-      if (!file.type.startsWith("image/")) throw new Error("not-image");
-      const ext = file.name.split(".").pop() ?? "jpg";
-      const filePath = `${crypto.randomUUID()}.${ext}`;
-      const { error: upErr } = await supabase.storage.from(PHOTO_BUCKET).upload(filePath, file, { contentType: file.type });
-      if (upErr) throw upErr;
-      const { error } = await supabase.from("photos").insert({ path: STORAGE_PREFIX + filePath });
-      if (error) throw error;
+      const fd = new FormData();
+      fd.append("file", file);
+      await sendPhoto({ data: fd });
     },
     onSuccess: () => {
       toast.success("Saved! It will show up at random 💖");

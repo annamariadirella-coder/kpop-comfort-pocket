@@ -9,6 +9,7 @@ import { isPhoneDevice } from "@/lib/phone";
 import { REMINDERS_DISABLED_KEY, REMINDERS_HINT_KEY, shouldAutoEnableReminders, shouldShowRemindersHint } from "@/lib/reminder-preference";
 import { Button } from "@/components/ui/button";
 import { HomeScreenGuide } from "@/components/home-screen-guide";
+import { NotificationsBlockedDialog } from "@/components/notifications-blocked-dialog";
 import { MEMBERS, fetchInternetPhoto } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
@@ -48,6 +49,7 @@ function Index() {
   const [phone, setPhone] = useState(false);
   const [installStepDone, setInstallStepDone] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
+  const [blockedOpen, setBlockedOpen] = useState(false);
   const remindersInitialized = useRef(false);
 
   useEffect(() => {
@@ -77,6 +79,10 @@ function Index() {
         return;
       }
       setPush("idle");
+      if (result.status === "denied") {
+        if (!silent) setBlockedOpen(true);
+        return;
+      }
       const copy = {
         "open-in-new-tab": "Open this page in its own tab, then tap the button again.",
         denied: "Please allow notifications in your browser's site settings, then try again.",
@@ -145,6 +151,11 @@ function Index() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-5 py-10">
       <HomeScreenGuide onInstallStepDone={() => setInstallStepDone(true)} />
+      <NotificationsBlockedDialog
+        open={blockedOpen}
+        onOpenChange={setBlockedOpen}
+        onAllowed={() => { setBlockedOpen(false); void turnOnReminders(); }}
+      />
       <h1 className="text-4xl font-bold tracking-tight text-primary">Bias Hug</h1>
       <p className="mt-1 text-center text-muted-foreground">Feeling blue? Your bias has you.</p>
 

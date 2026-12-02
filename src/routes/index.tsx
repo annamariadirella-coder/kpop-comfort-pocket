@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { fetchPhotos, isImageUrl, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
+import { fetchInternetPhoto, fetchPhotos, isImageUrl, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,14 +65,28 @@ function Index() {
     onSuccess: () => void qc.invalidateQueries({ queryKey: photosQueryKey }),
   });
 
-  function feelDown() {
-    const photo = pickRandom(photos, shown?.photo.id);
-    if (!photo) {
-      toast("Add a photo link first, then I'll cheer you up 💕");
-      return;
-    }
+  const [searching, setSearching] = useState(false);
+
+  async function feelDown() {
     const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)] ?? CHEERS[0]!;
-    setShown({ photo, cheer });
+    setSearching(true);
+    try {
+      for (let i = 0; i < 3; i++) {
+        const name = FAVORITES[Math.floor(Math.random() * FAVORITES.length)] ?? "BTS";
+        const found = await fetchInternetPhoto(name);
+        if (found) {
+          setShown({ photo: { id: found.url, url: found.url, caption: found.caption }, cheer });
+          return;
+        }
+      }
+    } catch {
+      // fall back to saved photos below
+    } finally {
+      setSearching(false);
+    }
+    const photo = pickRandom(photos, shown?.photo.id);
+    if (photo) setShown({ photo, cheer });
+    else toast.error("Couldn't reach the internet right now. Try again in a moment 💕");
   }
 
   return (
@@ -82,14 +96,15 @@ function Index() {
 
       <button
         type="button"
-        onClick={feelDown}
+        onClick={() => void feelDown()}
+        disabled={searching}
         className="mt-10 flex size-56 flex-col items-center justify-center gap-2 rounded-full bg-gradient-primary text-primary-foreground shadow-glow transition-transform active:scale-95 hover:scale-105"
       >
         <Heart className="size-16 fill-current" />
-        <span className="text-2xl font-semibold">I feel down</span>
+        <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel down"}</span>
       </button>
       <p className="mt-4 text-sm text-muted-foreground">
-        {isLoading ? "Loading your photos…" : `${photos.length} photo${photos.length === 1 ? "" : "s"} in your comfort jar`}
+        {isLoading ? "Loading your photos…" : `A fresh photo from the internet every tap · ${photos.length} saved`}
       </p>
 
       <section className="mt-10 w-full rounded-3xl bg-card p-5 shadow-glow">
@@ -166,7 +181,7 @@ function Index() {
               {shown.photo.caption && <p className="text-xl font-semibold text-primary">{shown.photo.caption}</p>}
               <p className="mt-1 text-lg">{shown.cheer}</p>
               <div className="mt-4 flex gap-2">
-                <Button variant="secondary" className="flex-1 rounded-full" onClick={feelDown}>
+                <Button variant="secondary" className="flex-1 rounded-full" onClick={() => void feelDown()} disabled={searching}>
                   <Heart /> Another one
                 </Button>
                 <Button variant="outline" className="flex-1 rounded-full" onClick={() => setShown(null)}>

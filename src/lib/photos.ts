@@ -27,3 +27,32 @@ export function pickRandom<T extends { id: string }>(list: T[], lastId?: string)
   const pool = list.length > 1 && lastId ? list.filter((p) => p.id !== lastId) : list;
   return pool[Math.floor(Math.random() * pool.length)];
 }
+
+type CommonsPage = { title: string; imageinfo?: { thumburl?: string; url: string; mime: string }[] };
+
+/** Fetches a random free photo of the given group/idol from Wikimedia Commons. */
+export async function fetchInternetPhoto(name: string): Promise<{ url: string; caption: string } | null> {
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    origin: "*",
+    generator: "search",
+    gsrsearch: `${name} filetype:bitmap`,
+    gsrnamespace: "6",
+    gsrlimit: "40",
+    prop: "imageinfo",
+    iiprop: "url|mime",
+    iiurlwidth: "900",
+  });
+  const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params.toString()}`);
+  if (!res.ok) return null;
+  const json = (await res.json()) as { query?: { pages?: Record<string, CommonsPage> } };
+  const pages = Object.values(json.query?.pages ?? {}).filter((p) => {
+    const info = p.imageinfo?.[0];
+    return info && info.mime.startsWith("image/") && !/logo|album|cover|sign/i.test(p.title);
+  });
+  const page = pages[Math.floor(Math.random() * pages.length)];
+  const info = page?.imageinfo?.[0];
+  if (!info) return null;
+  return { url: info.thumburl ?? info.url, caption: name };
+}

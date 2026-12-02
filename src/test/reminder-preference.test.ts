@@ -23,7 +23,7 @@ describe("Default phone reminders", () => {
 
 describe("Check-in hint", () => {
   it("stores its dismissal under its own key", () => {
-    expect(REMINDERS_HINT_KEY).toBe("bias-hug:reminders-hint-seen");
+    expect(REMINDERS_HINT_KEY).toBe("bias-hug:reminders-hint-seen-v2");
     expect(REMINDERS_HINT_KEY).not.toBe(REMINDERS_DISABLED_KEY);
   });
   it("waits for the install arrow before asking about notifications", () => {

@@ -1,5 +1,5 @@
 export const HOME_SCREEN_GUIDE_KEY = "bias-hug:home-screen-guide-seen";
-export const INSTALL_ARROW_SEEN_KEY = "bias-hug:install-arrow-seen";
+export const INSTALL_ARROW_SEEN_KEY = "bias-hug:install-arrow-seen-v2";
 
 export function shouldShowHomeScreenGuide(standalone: boolean, dismissed: string | null) {
   return !standalone && dismissed !== "yes";

@@ -1,5 +1,5 @@
 export const REMINDERS_DISABLED_KEY = "bias-hug:reminders-disabled";
-export const REMINDERS_HINT_KEY = "bias-hug:reminders-hint-seen";
+export const REMINDERS_HINT_KEY = "bias-hug:reminders-hint-seen-v2";
 
 export function shouldAutoEnableReminders(
   phone: boolean,

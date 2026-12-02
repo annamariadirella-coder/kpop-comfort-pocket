@@ -1,12 +1,20 @@
 import { useEffect, useState } from "react";
-import { House, Share, EllipsisVertical, Smartphone } from "lucide-react";
+import { Download, House, Share, EllipsisVertical, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { HOME_SCREEN_GUIDE_KEY, phonePlatform, shouldShowHomeScreenGuide } from "@/lib/home-screen";
 
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
 export function HomeScreenGuide() {
   const [open, setOpen] = useState(false);
   const [platform, setPlatform] = useState<"ios" | "android" | "other">("other");
+  const [installed, setInstalled] = useState(true);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installing, setInstalling] = useState(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches ||
@@ -14,8 +22,45 @@ export function HomeScreenGuide() {
     let dismissed: string | null = null;
     try { dismissed = localStorage.getItem(HOME_SCREEN_GUIDE_KEY); } catch { /* Storage can be unavailable in private browsers. */ }
     setPlatform(phonePlatform(navigator.userAgent, navigator.maxTouchPoints));
+    setInstalled(standalone);
     setOpen(shouldShowHomeScreenGuide(standalone, dismissed));
+    function capturePrompt(event: Event) {
+      event.preventDefault();
+      if ("prompt" in event && "userChoice" in event) {
+        setInstallPrompt(event as InstallPromptEvent);
+      }
+    }
+    function installationFinished() {
+      setInstalled(true);
+      setInstallPrompt(null);
+      setOpen(false);
+    }
+    window.addEventListener("beforeinstallprompt", capturePrompt);
+    window.addEventListener("appinstalled", installationFinished);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", capturePrompt);
+      window.removeEventListener("appinstalled", installationFinished);
+    };
   }, []);
+
+  async function install() {
+    if (!installPrompt) {
+      setOpen(true);
+      return;
+    }
+    setInstalling(true);
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === "accepted") setOpen(false);
+      setInstallPrompt(null);
+    } catch {
+      setInstallPrompt(null);
+      setOpen(true);
+    } finally {
+      setInstalling(false);
+    }
+  }
 
   function dismiss(nextOpen: boolean) {
     setOpen(nextOpen);
@@ -25,6 +70,20 @@ export function HomeScreenGuide() {
   }
 
   return (
+    <>
+      {!installed && (
+        <Button
+          variant="outline"
+          size="icon"
+          className="fixed right-4 top-4 z-40 rounded-full"
+          aria-label="Install Bias Hug"
+          title="Install Bias Hug"
+          disabled={installing}
+          onClick={() => void install()}
+        >
+          <Download aria-hidden="true" />
+        </Button>
+      )}
     <Dialog open={open} onOpenChange={dismiss}>
       <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">
         <DialogHeader className="text-left">
@@ -50,8 +109,14 @@ export function HomeScreenGuide() {
             </ol>
           </section>
         <p className="text-sm text-muted-foreground">Opened the link in WhatsApp or Instagram? Open it in Safari or Chrome first. You’ll then find the Bias Hug icon on your Home Screen.</p>
-        <Button className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Got it</Button>
+        {installPrompt && (
+          <Button className="w-full rounded-full" disabled={installing} onClick={() => void install()}>
+            <Download /> {installing ? "Installing…" : "Install Bias Hug"}
+          </Button>
+        )}
+        <Button variant={installPrompt ? "outline" : "default"} className="w-full rounded-full" onClick={() => dismiss(false)}><House /> Got it</Button>
       </DialogContent>
     </Dialog>
+    </>
   );
 }

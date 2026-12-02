@@ -28,3 +28,23 @@ export const registerPushToken = createServerFn({ method: "POST" })
     if (error) throw new Error("Could not save the reminder token");
     return { ok: true };
   });
+
+/** Removes this device's token so the daily check-ins stop reaching it. */
+export const unregisterPushToken = createServerFn({ method: "POST" })
+  .inputValidator((d) =>
+    z
+      .object({
+        token: z
+          .string()
+          .min(20)
+          .max(2048)
+          .regex(/^[A-Za-z0-9_\-\.:]+$/, "Bad token"),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data }) => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("push_tokens").delete().eq("token", data.token);
+    if (error) throw new Error("Could not remove the reminder token");
+    return { ok: true };
+  });

@@ -1,5 +1,5 @@
-import { initializeApp } from "firebase/app";
-import { getMessaging, getToken, isSupported } from "firebase/messaging";
+import { getApps, initializeApp } from "firebase/app";
+import { deleteToken, getMessaging, getToken, isSupported } from "firebase/messaging";
 
 const appId = import.meta.env["VITE_LOVABLE_CONNECTOR_FIREBASE_MESSAGING_APP_ID"];
 const vapidKey = import.meta.env["VITE_LOVABLE_CONNECTOR_FIREBASE_MESSAGING_VAPID_KEY"];
@@ -47,4 +47,14 @@ export async function enablePush(): Promise<PushResult> {
   const messaging = getMessaging(initializeApp(firebaseConfig));
   const token = await getToken(messaging, { vapidKey, serviceWorkerRegistration });
   return token ? { status: "registered", token } : { status: "denied" };
+}
+
+/** Invalidate this browser's Firebase token. Server-side removal still applies. */
+export async function disablePush(): Promise<void> {
+  try {
+    const app = getApps()[0] ?? initializeApp(firebaseConfig);
+    await deleteToken(getMessaging(app));
+  } catch {
+    // The token may already be gone; removing it server-side stops the reminders.
+  }
 }

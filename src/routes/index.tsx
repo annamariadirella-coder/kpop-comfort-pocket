@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { Bell, Heart, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { Bell, BellOff, Heart, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { removeStoredPhoto, uploadPhoto } from "@/lib/storage.functions";
-import { registerPushToken } from "@/lib/push.functions";
-import { enablePush } from "@/lib/push-client";
+import { registerPushToken, unregisterPushToken } from "@/lib/push.functions";
+import { disablePush, enablePush } from "@/lib/push-client";
 import { isPhoneDevice } from "@/lib/phone";
 import { Button } from "@/components/ui/button";
 import { HomeScreenGuide } from "@/components/home-screen-guide";
@@ -67,7 +67,9 @@ function Index() {
   });
 
   const saveToken = useServerFn(registerPushToken);
+  const removeToken = useServerFn(unregisterPushToken);
   const [push, setPush] = useState<"idle" | "saving" | "on">("idle");
+  const [offBusy, setOffBusy] = useState(false);
   const [phone, setPhone] = useState(false);
 
   useEffect(() => {
@@ -98,6 +100,22 @@ function Index() {
       "not-configured": "Reminders aren't set up yet.",
     } as const;
     toast.error(copy[result.status]);
+  }
+
+  async function turnOffReminders() {
+    const token = localStorage.getItem("bias-hug-push");
+    setOffBusy(true);
+    try {
+      if (token) await removeToken({ data: { token } });
+      await disablePush();
+      localStorage.removeItem("bias-hug-push");
+      setPush("idle");
+      toast.success("Reminders are off. I'll be here when you need me 💗");
+    } catch {
+      toast.error("Couldn't turn off reminders. Try again?");
+    } finally {
+      setOffBusy(false);
+    }
   }
 
   const [searching, setSearching] = useState(false);
@@ -186,7 +204,12 @@ function Index() {
             I can ask how you are twice a day, at 9:00 and 23:00.
           </p>
           {push === "on" ? (
-            <p className="mt-4 text-sm font-semibold text-primary">Reminders are on 💗</p>
+            <div className="mt-4">
+              <p className="text-sm font-semibold text-primary">Reminders are on 💗</p>
+              <Button variant="outline" className="mt-3 w-full rounded-full" disabled={offBusy} onClick={() => void turnOffReminders()}>
+                <BellOff /> {offBusy ? "Turning off…" : "Turn off reminders"}
+              </Button>
+            </div>
           ) : (
             <Button className="mt-4 w-full rounded-full" disabled={push === "saving"} onClick={() => void turnOnReminders()}>
               <Bell /> {push === "saving" ? "Turning on…" : "Yes, ask me how I am"}

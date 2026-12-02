@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { fetchInternetPhoto, fetchPhotos, isImageUrl, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
+import { MEMBERS, fetchInternetPhoto, fetchPhotos, isImageUrl, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -71,9 +71,11 @@ function Index() {
     const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)] ?? CHEERS[0]!;
     setSearching(true);
     try {
-      for (let i = 0; i < 3; i++) {
-        const name = FAVORITES[Math.floor(Math.random() * FAVORITES.length)] ?? "BTS";
-        const found = await fetchInternetPhoto(name);
+      for (let i = 0; i < 8; i++) {
+        const group = FAVORITES[Math.floor(Math.random() * FAVORITES.length)] ?? "BTS";
+        const members = MEMBERS[group] ?? [group];
+        const member = members[Math.floor(Math.random() * members.length)] ?? group;
+        const found = await fetchInternetPhoto(member, group);
         if (found) {
           setShown({ photo: { id: found.url, url: found.url, caption: found.caption }, cheer });
           return;

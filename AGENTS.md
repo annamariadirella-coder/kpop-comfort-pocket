@@ -30,6 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- "I feel down" fetches a random free photo of a favorite group from Wikimedia Commons in the browser (no key needed, CORS via origin=*); saved links are the fallback.
+- "I feel down" fetches a random free photo of one member of a favorite group (title must name the member) from Wikimedia Commons in the browser (no key needed, CORS via origin=*); saved links are the fallback.
 - Photos are stored as internet image links in public.photos (link kept in the `path` column); no file uploads, because the user chose to collect photos from the web.
 - No sign-in: it is a personal app, so photos table allows anonymous read/add/delete.

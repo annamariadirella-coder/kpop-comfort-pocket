@@ -3,6 +3,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { Heart, Sparkles, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { useServerFn } from "@tanstack/react-start";
+import { removeStoredPhoto } from "@/lib/storage.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { MEMBERS, PHOTO_BUCKET, STORAGE_PREFIX, fetchInternetPhoto, fetchPhotos, photosQueryKey, pickRandom, type Photo } from "@/lib/photos";
@@ -37,6 +39,7 @@ function Index() {
   const { data: photos = [], isLoading } = useQuery({ queryKey: photosQueryKey, queryFn: fetchPhotos });
   const [shown, setShown] = useState<{ photo: Photo; cheer: string } | null>(null);
   const [manage, setManage] = useState(false);
+  const removePhoto = useServerFn(removeStoredPhoto);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const upload = useMutation({
@@ -58,12 +61,7 @@ function Index() {
 
   const remove = useMutation({
     mutationFn: async (id: string) => {
-      const photo = photos.find((p) => p.id === id);
-      if (photo?.path?.startsWith(STORAGE_PREFIX)) {
-        await supabase.storage.from(PHOTO_BUCKET).remove([photo.path.slice(STORAGE_PREFIX.length)]);
-      }
-      const { error } = await supabase.from("photos").delete().eq("id", id);
-      if (error) throw error;
+      await removePhoto({ data: { id } });
     },
     onSuccess: () => void qc.invalidateQueries({ queryKey: photosQueryKey }),
   });

@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { signPhotoUrls } from "./storage.functions";
 
 export type Photo = { id: string; url: string; caption: string | null; path?: string };
 
@@ -16,11 +17,8 @@ export async function fetchPhotos(): Promise<Photo[]> {
   if (error) throw error;
   const rows = data ?? [];
   const stored = rows.filter((r) => r.path.startsWith(STORAGE_PREFIX)).map((r) => r.path.slice(STORAGE_PREFIX.length));
-  const signed = new Map<string, string>();
-  if (stored.length > 0) {
-    const { data: urls } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(stored, 60 * 60 * 24);
-    for (const u of urls ?? []) if (u.path && u.signedUrl) signed.set(u.path, u.signedUrl);
-  }
+  const signedMap = stored.length > 0 ? await signPhotoUrls({ data: { paths: stored } }) : {};
+  const signed = new Map<string, string>(Object.entries(signedMap));
   return rows.map((p) => ({
     id: p.id,
     path: p.path,

@@ -162,17 +162,19 @@ function Index() {
         <div className="mt-10 flex w-full flex-col items-center">
           {showHint && (
             <div className="animate-pop-in w-full max-w-xs rounded-2xl border border-primary/25 bg-card/95 p-4 text-center shadow-glow">
-              <p className="text-sm font-semibold text-primary">Turn on notifications so I can check in on you 💙</p>
-              <p className="mt-1 text-xs text-muted-foreground">Two little questions a day, at 9:00 and 23:00. You can turn them off any time.</p>
+              <p className="flex items-center justify-center gap-2 text-sm font-semibold text-primary">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">2</span>
+                Turn on notifications so I can check in on you 💙
+              </p>
             </div>
           )}
           {showHint && (
             <svg
               viewBox="0 0 96 80"
-              className="reminder-hint-arrow pointer-events-none my-1 h-8 w-8 text-primary"
+              className="reminder-hint-arrow pointer-events-none my-1 h-12 w-12 text-primary"
               fill="none"
               stroke="currentColor"
-              strokeWidth="5"
+              strokeWidth="8"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"

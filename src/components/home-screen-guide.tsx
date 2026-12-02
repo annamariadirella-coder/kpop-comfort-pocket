@@ -62,7 +62,7 @@ export function HomeScreenGuide({ onInstallStepDone }: { onInstallStepDone?: () 
 
   useEffect(() => {
     if (!showArrow || open || installed) return;
-    const timer = window.setTimeout(() => markArrowSeen(), 12000);
+    const timer = window.setTimeout(() => markArrowSeen(), 15000);
     return () => window.clearTimeout(timer);
   }, [showArrow, open, installed]);
 
@@ -122,18 +122,12 @@ export function HomeScreenGuide({ onInstallStepDone }: { onInstallStepDone?: () 
         </Button>
       )}
       {!installed && !open && showArrow && (
-        <svg
-          viewBox="0 0 96 100"
-          className="install-tutorial-arrow pointer-events-none fixed right-4 top-16 z-40 h-24 w-24 text-primary"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M10 88 C64 88 78 52 78 5 M65 19 L78 5 L90 19" />
-        </svg>
+        <div className="install-tutorial-arrow pointer-events-none fixed right-3 top-14 z-40 flex items-end text-primary" aria-hidden="true">
+          <span className="mb-1 mr-1 flex size-9 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground shadow-glow">1</span>
+          <svg viewBox="0 0 96 100" className="h-24 w-24 drop-shadow" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 88 C64 88 78 52 78 8 M62 24 L78 8 L94 24" />
+          </svg>
+        </div>
       )}
       <Dialog open={open} onOpenChange={dismiss}>
         <DialogContent lang="en" className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-sm overflow-y-auto rounded-2xl bg-card text-card-foreground">

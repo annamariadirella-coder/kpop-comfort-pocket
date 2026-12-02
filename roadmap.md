@@ -1,0 +1,1 @@
+- [ ] Notifiche "Come stai?" alle 09:00 e 23:00 (ora italiana) — attende collegamento Firebase

@@ -14,9 +14,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Bias Hug — K-pop comfort on tap" },
-      { name: "description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop idol." },
+      { name: "description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop bias." },
       { property: "og:title", content: "Bias Hug — K-pop comfort on tap" },
-      { property: "og:description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop idol." },
+      { property: "og:description", content: "Feeling down? Tap the heart and get a photo of your favorite K-pop bias." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -108,9 +108,9 @@ function Index() {
           return;
         }
       }
-      toast.error("Couldn't reach the internet right now. Try again in a moment 💕");
+      toast.error("Couldn't find a photo right now. Try again in a moment 💕");
     } catch {
-      toast.error("Couldn't reach the internet right now. Try again in a moment 💕");
+      toast.error("Couldn't find a photo right now. Try again in a moment 💕");
     } finally {
       setSearching(false);
     }
@@ -120,7 +120,7 @@ function Index() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col items-center px-5 py-10">
       <HomeScreenGuide />
       <h1 className="text-4xl font-bold tracking-tight text-primary">Bias Hug</h1>
-      <p className="mt-1 text-center text-muted-foreground">Feeling down? Your idols have you.</p>
+      <p className="mt-1 text-center text-muted-foreground">Feeling down? Your bias has you.</p>
 
       <button
         type="button"
@@ -131,7 +131,6 @@ function Index() {
         <Heart className="size-16 fill-current" />
         <span className="text-2xl font-semibold">{searching ? "Finding a hug…" : "I feel down"}</span>
       </button>
-      <p className="mt-4 text-sm text-muted-foreground">A fresh photo from the internet every tap</p>
 
       {phone && (
         <section className="mt-10 w-full rounded-3xl bg-card p-5 text-center shadow-glow">

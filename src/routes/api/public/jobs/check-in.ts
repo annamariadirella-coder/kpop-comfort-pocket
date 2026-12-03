@@ -22,8 +22,8 @@ async function sendCheckIn(token: string): Promise<Outcome> {
       message: {
         token,
         notification: {
-          title: "Come stai? 💗",
-          body: "Apri Bias Hug e raccontami come ti senti",
+          title: "How are you? 💙",
+          body: "Open Bias Hug and tell me how you're feeling",
         },
         data: { path: "/" },
       },

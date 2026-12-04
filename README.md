@@ -16,7 +16,7 @@
 
 Bias Hug started with a friend who was feeling down. The idea was simple: tap a big blue heart, meet one of your favourite idols, and get a kind little reminder that you’ve got this.
 
-I built it one idea at a time with Lovable, starting without coding experience. This project is personal, playful, and made to bring a small smile when someone needs one. 💌
+I built it one idea at a time, starting without coding experience. This project is personal, playful, and made to bring a small smile when someone needs one. 💌
 
 ## How it works
 
@@ -60,7 +60,7 @@ npm test
 
 ## Made with 💙
 
-Created with [Lovable](https://lovable.dev). You can explore the project in the [Lovable editor](https://lovable.dev/projects/ececc83d-051b-4721-b406-d5f5eed4e14f).
+Created with [Lovable](https://lovable.dev).
 
 <div align="center">
 

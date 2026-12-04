@@ -12,6 +12,12 @@
 
 ---
 
+## 🎬 A tiny demo
+
+<video src="videos/bias-hug-reel-text.mp4" controls width="320">
+  Your browser cannot play this video. [Watch the Bias Hug reel](videos/bias-hug-reel-text.mp4).
+</video>
+
 ## A little hug for a blue day
 
 Bias Hug started with a friend who was feeling down. The idea was simple: tap a big blue heart, meet one of your favourite idols, and get a kind little reminder that you’ve got this.

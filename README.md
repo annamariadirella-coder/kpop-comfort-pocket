@@ -14,9 +14,9 @@
 
 ## 🎬 A tiny demo
 
-<video src="videos/bias-hug-reel-text.mp4" controls width="320">
-  Your browser cannot play this video. [Watch the Bias Hug reel](videos/bias-hug-reel-text.mp4).
-</video>
+[![Watch the Bias Hug reel](https://img.shields.io/badge/▶️_Watch_the_Bias_Hug_reel-Click_to_play-2F80ED?style=for-the-badge)](videos/bias-hug-reel-text.mp4)
+
+[Open or download the video](videos/bias-hug-reel-text.mp4)
 
 ## A little hug for a blue day
 

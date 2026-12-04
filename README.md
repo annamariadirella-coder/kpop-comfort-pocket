@@ -14,9 +14,13 @@
 
 ## 🎬 A tiny demo
 
-[![Watch the Bias Hug reel](https://img.shields.io/badge/▶️_Watch_the_Bias_Hug_reel-Click_to_play-2F80ED?style=for-the-badge)](videos/bias-hug-reel-text.mp4)
+<div align="center">
 
-[Open or download the video](videos/bias-hug-reel-text.mp4)
+[![Watch the Bias Hug reel](videos/bias-hug-preview.svg)](videos/bias-hug-reel-text.mp4)
+
+**Tap the preview to watch the reel 💙**
+
+</div>
 
 ## A little hug for a blue day
 
@@ -34,7 +38,7 @@ You’ll find artists from **Stray Kids, BTS, ATEEZ, G-Dragon, Astro, SEVENTEEN,
 
 ## Made for your phone 📱
 
-Bias Hug is an installable web app (PWA). Add it to your Home Screen from your browser—no App Store or Google Play download needed. A friendly guide walks you through setup on iPhone and Android.
+Bias Hug is an installable web app (PWA). Add it to your Home Screen from your browser no App Store or Google Play download needed. A friendly guide walks you through setup on iPhone and Android.
 
 Optional **“How are you? 💙”** reminders can check in a couple of times a day. The app asks about notifications after the install prompt, and you can say “not now” or switch reminders off whenever you like. No account or login needed.
 

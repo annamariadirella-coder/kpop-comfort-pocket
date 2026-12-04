@@ -1,26 +1,69 @@
-# Kpop Comfort Pocket
+# 💙 Bias Hug
 
-Build an app that sends to my phone pictures of Kpop idols whenever I feel down
+<div align="center">
 
-This project was built with [Lovable](https://lovable.dev).
+### Feeling blue? Tap the heart. Your bias has you. 🫶
 
-**Live app**: https://kpop-comfort-pocket.lovable.app
+*A tiny pocket of K-pop comfort, made with a lot of heart.*
 
-## Build with Lovable
+[💙 Open Bias Hug](https://kpop-comfort-pocket.lovable.app)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ececc83d-051b-4721-b406-d5f5eed4e14f).
+</div>
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## A little hug for a blue day
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Bias Hug started with a friend who was feeling down. The idea was simple: tap a big blue heart, meet one of your favourite idols, and get a kind little reminder that you’ve got this.
+
+I built it one idea at a time with Lovable, starting without coding experience. This project is personal, playful, and made to bring a small smile when someone needs one. 💌
+
+## How it works
+
+1. Tap **“I feel blue”** 💙
+2. Get a photo of a K-pop favourite and a gentle message, like *“Fighting! 화이팅!”* or *“Sending a big warm hug 🫶”*
+3. Tap **“Another one”** for another little boost, or **“I feel better”** when you’re ready
+
+You’ll find artists from **Stray Kids, BTS, ATEEZ, G-Dragon, Astro, SEVENTEEN, SHINee, NCT, EXO, BTOB, TXT, RIIZE, and BIGBANG**.
+
+## Made for your phone 📱
+
+Bias Hug is an installable web app (PWA). Add it to your Home Screen from your browser—no App Store or Google Play download needed. A friendly guide walks you through setup on iPhone and Android.
+
+Optional **“How are you? 💙”** reminders can check in a couple of times a day. The app asks about notifications after the install prompt, and you can say “not now” or switch reminders off whenever you like. No account or login needed.
+
+## A quick note about photos & notifications
+
+- Photos come from **Wikimedia Commons**. The available selection depends on what’s freely available there, and image licences can vary.
+- On **iPhone**, push notifications work after you add the app to your Home Screen.
+
+## The little tech corner ✨
+
+Built with **TanStack Start, React, TypeScript, and Tailwind CSS**. The project also uses Lovable Cloud for backend features, Firebase Cloud Messaging for scheduled push reminders, Wikimedia Commons for photos, and Vitest for tests.
+
+### Run it locally
+
+You’ll need Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
+git clone https://github.com/annamariadirella-coder/kpop-comfort-pocket.git
+cd kpop-comfort-pocket
 npm i
 npm run dev
 ```
+
+Run the test suite with:
+
+```sh
+npm test
+```
+
+## Made with 💙
+
+Created with [Lovable](https://lovable.dev). You can explore the project in the [Lovable editor](https://lovable.dev/projects/ececc83d-051b-4721-b406-d5f5eed4e14f).
+
+<div align="center">
+
+**A blue day deserves a little K-pop comfort. 💙**
+
+</div>

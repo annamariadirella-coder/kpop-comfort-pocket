@@ -12,5 +12,4 @@
 - [x] Pulsante "Turn off reminders" visibile a ogni apertura quando i promemoria sono attivi
 - [x] Sequenza di benvenuto: prima la freccia blu per l'installazione, poi il riquadro morbido "Turn on notifications so I can check in on you" con "Not now"
 
-- Reel, version A (GitHub/LinkedIn): waiting for her ElevenLabs voice file (project-description script) and the Stray Kids track file she owns
-- Reel, version B (Instagram/TikTok): her voice + royalty-free background track, waiting for her voice file
+- [x] Reel with on-screen text and original music (no voice): /mnt/documents/videos/bias-hug-reel-text.mp4

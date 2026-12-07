@@ -16,7 +16,7 @@
 
 <div align="center">
 
-[![Watch the Bias Hug reel](videos/bias-hug-preview.svg)](https://annamariadirella-coder.github.io/kpop-comfort-pocket/demo-video.html)
+[![Watch the Bias Hug reel](videos/bias-hug-thumbnail.png)](https://annamariadirella-coder.github.io/kpop-comfort-pocket/demo-video.html)
 
 **Tap the preview to watch the reel 💙**
 

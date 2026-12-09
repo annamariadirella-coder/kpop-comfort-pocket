@@ -44,7 +44,8 @@ Optional **“How are you? 💙”** reminders can check in a couple of times a 
 
 ## A quick note about photos & notifications
 
-- Photos come from **Wikimedia Commons**. The available selection depends on what’s freely available there, and image licences can vary.
+- Photos come from **Wikimedia Commons**. Licences and attribution requirements vary by image, so check the source page for each photo.
+- Photos and other third-party content are subject to their own licences and are not covered by any licence that may apply to this project's code.
 - On **iPhone**, push notifications work after you add the app to your Home Screen.
 
 ## The little tech corner ✨

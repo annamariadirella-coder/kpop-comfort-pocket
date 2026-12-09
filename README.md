@@ -42,10 +42,8 @@ Bias Hug is an installable web app (PWA). Add it to your Home Screen from your b
 
 Optional **“How are you? 💙”** reminders can check in a couple of times a day. You can say “not now” or switch reminders off whenever you like. No account or login needed.
 
-## A quick note about photos & notifications
+## A quick note about notifications
 
-- Photos come from **Wikimedia Commons**. Licences and attribution requirements vary by image, so check the source page for each photo.
-- Photos and other third-party content are subject to their own licences and are not covered by any licence that may apply to this project's code.
 - On **iPhone**, push notifications work after you add the app to your Home Screen.
 
 ## The little tech corner ✨
@@ -69,12 +67,15 @@ Run the test suite with:
 npm test
 ```
 
-## Made with 💙
+## Notes & credits
 
-Created with [Lovable](https://lovable.dev).
+- **Code licence:** This repository does not currently include a code licence.
+- **Photos:** Images come from Wikimedia Commons. Licence and attribution requirements vary by image; check each source page. Third-party images are not covered by a code licence.
+- **Made with:** [Lovable](https://lovable.dev).
 
 <div align="center">
 
-**A blue day deserves a little K-pop comfort. 💙**
+**Thanks for taking a look.**<br>
+[💙 Open Bias Hug](https://kpop-comfort-pocket.lovable.app)
 
 </div>

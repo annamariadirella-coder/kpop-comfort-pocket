@@ -6,41 +6,41 @@
 
 *A tiny pocket of K-pop comfort, made with a lot of heart.*
 
-[💙 Open Bias Hug](https://kpop-comfort-pocket.lovable.app)
+[💙 Open Bias Hug](https://kpop-comfort-pocket.lovable.app) · [▶ Watch the 1-minute walkthrough](https://annamariadirella-coder.github.io/kpop-comfort-pocket/demo-video.html)
 
 </div>
 
 ---
 
-## 🎬 A tiny demo
+## See the little hug in action
 
 <div align="center">
 
-[![Watch the Bias Hug reel](videos/bias-hug-thumbnail.png)](https://annamariadirella-coder.github.io/kpop-comfort-pocket/demo-video.html)
+[![Watch the Bias Hug walkthrough](videos/bias-hug-thumbnail.png)](https://annamariadirella-coder.github.io/kpop-comfort-pocket/demo-video.html)
 
-**Tap the preview to watch the reel 💙**
+**Tap the preview to watch 💙**
 
 </div>
 
-## A little hug for a blue day
+## Why I made it
 
-Bias Hug started with a friend who was feeling down. The idea was simple: tap a big blue heart, meet one of your favourite idols, and get a kind little reminder that you’ve got this.
+Bias Hug started with a friend who was feeling down. I wanted to make a small, easy-to-reach pick-me-up: tap a big blue heart, meet one of your favourite K-pop artists, and get a kind reminder that you’ve got this.
 
-I built it one idea at a time, starting without coding experience. This project is personal, playful, and made to bring a small smile when someone needs one. 💌
+It’s personal, playful, and made to bring a small smile when someone needs one. 💌
 
 ## How it works
 
 1. Tap **“I feel blue”** 💙
-2. Get a photo of a K-pop favourite and a gentle message, like *“Fighting! 화이팅!”* or *“Sending a big warm hug 🫶”*
+2. Get a K-pop photo and a gentle message, like *“Fighting! 화이팅!”* or *“Sending a big warm hug 🫶”*
 3. Tap **“Another one”** for another little boost, or **“I feel better”** when you’re ready
 
 You’ll find artists from **Stray Kids, BTS, ATEEZ, G-Dragon, Astro, SEVENTEEN, SHINee, NCT, EXO, BTOB, TXT, RIIZE, and BIGBANG**.
 
 ## Made for your phone 📱
 
-Bias Hug is an installable web app (PWA). Add it to your Home Screen from your browser no App Store or Google Play download needed. A friendly guide walks you through setup on iPhone and Android.
+Bias Hug is an installable web app (PWA). Add it to your Home Screen from your browser; no App Store or Google Play download needed. A friendly guide walks you through setup on iPhone and Android.
 
-Optional **“How are you? 💙”** reminders can check in a couple of times a day. The app asks about notifications after the install prompt, and you can say “not now” or switch reminders off whenever you like. No account or login needed.
+Optional **“How are you? 💙”** reminders can check in a couple of times a day. You can say “not now” or switch reminders off whenever you like. No account or login needed.
 
 ## A quick note about photos & notifications
 

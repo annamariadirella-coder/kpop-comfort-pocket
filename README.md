@@ -69,7 +69,7 @@ npm test
 
 ## Notes & credits
 
-- **Code licence:** This repository does not currently include a code licence.
+- **Code licence:** MIT — see [LICENSE](LICENSE).
 - **Photos:** Images come from Wikimedia Commons. Licence and attribution requirements vary by image; check each source page. Third-party images are not covered by a code licence.
 - **Made with:** [Lovable](https://lovable.dev).
 
